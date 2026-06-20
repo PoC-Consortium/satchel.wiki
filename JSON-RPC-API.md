@@ -15,9 +15,8 @@
 
 | Method | Purpose |
 |---|---|
-| `getinfo` | Daemon name/version/protocol/network, identity, seed status, coin ids, `auto_fund`. |
+| `getinfo` | Daemon name/version/protocol/network, identity, seed status, coin ids. |
 | `walletstatus` | `{ seed_exists, encrypted, locked }`. |
-| `setautofund` | Flip auto-fund (`on`) at runtime on the live engine; returns `{ auto_fund }`. |
 | `stop` | Trigger graceful shutdown. |
 
 ## Seed / wallet lifecycle
