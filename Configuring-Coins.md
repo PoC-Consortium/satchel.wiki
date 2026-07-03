@@ -10,6 +10,8 @@ The engine ships with `btcx` and `btc` compiled in. Additional coins are declare
 
 `coins.toml` is read by both pactd (consensus parameters) and Satchel (connection defaults + icon). Satchel resolves `<exe>/coins.toml` first, then a user-editable copy under the config dir, falling back to a baked-in default if parsing fails.
 
+> **Per-coin minimum feerate** — each `[coin.<network>]` block takes an optional **`min_feerate_sat_vb`** (default `1`). pactd floors every funding/spend feerate at it, so chains with a higher wallet floor still fund. The bundled **ltc** ships `10` on all networks (litecoind's `-mintxfee`, exposed by no RPC); **btc**/**btcx** keep the default `1`.
+
 ## Connecting a coin
 
 ### pactd flag form
@@ -44,6 +46,8 @@ Each coin has a confirmation depth for reorg finality (`N≥1`), which gates aut
 `listcoins` reports each coin's **capabilities** — **CLTV**, **SegWit v0**, and **Taproot**. Pairs are **derived, not curated**: `listpairs` walks live coins and reports which protocols a pair supports (v1 HTLC needs CLTV+SegWit; v2 adaptor needs Taproot). A pair only shows as ready when both coins are configured and live. The first supported pair is **BTCX ↔ BTC**.
 
 > **Note** — in Satchel, the **first-run ≥2-live-coins gate** means you must have at least two coins with status `ok` before you can reach the trading screens. See [Satchel User Guide](Satchel-User-Guide).
+
+> **Watch-only escape hatch** — you can skip coin setup entirely and **browse the board with zero coins configured** via watch-only mode. You can read offers and withdraw any you already own, but trading (post/take/fund) still requires two live coins. See [Satchel User Guide](Satchel-User-Guide).
 
 ## See also
 

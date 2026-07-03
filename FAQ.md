@@ -8,6 +8,15 @@ No platform fees — `platform_fee_sat` is hard-wired to 0. You pay only the on-
 **Who holds my coins during a swap?**
 You do. The engine holds your seed and keys locally, signs everything itself, and auto-refunds via a timelock if the counterparty walks. No board, relay, or counterparty ever custodies your funds. See [Security Model](Security-Model).
 
+**Can I just look at the board without setting up coins?**
+Yes — pick **Browse in watch-only mode** on first run (or **Settings → Mode** later). You can read the whole board and withdraw offers you already own, but posting, taking, and funding stay blocked until you connect **two live coins**. See [Configuring Coins](Configuring-Coins).
+
+**What languages does Satchel support?**
+26 — switch any time from the globe-icon picker in the header, including during first-run onboarding.
+
+**Why did the manual fee-step setting disappear?**
+Fee-bumping is now automatic market-tracking: the engine bumps stuck swap transactions toward the live market feerate instead of a fixed manual escalation step, capped so you never pay more in fees than the amount being claimed. The old RBF-step knob is gone from the Fees page. See [Security Model](Security-Model).
+
 **Do I need to run my own nodes?**
 For now, yes — the engine drives a real node (or Electrum backend) per coin. You must have **at least two coins live** before Satchel lets you trade. A full send/receive wallet without your own node arrives with the planned nodeless build. See [Configuring Coins](Configuring-Coins).
 
@@ -28,6 +37,9 @@ Drop a `[[coin]]` block (and an icon) into `coins.toml` next to the executable �
 
 **Where do my keys live?**
 In the engine (`pactd`), on your machine only — derived from your BIP39 seed. Satchel stores no seed or passphrase. An encrypted seed is unlocked into engine memory per session. See [Security Model](Security-Model).
+
+**What happens if my machine dies mid-swap?**
+Your recovery phrase always restores your identity and keys. For an in-flight swap, `pactd` also backs up just enough state to your Nostr relays, encrypted to your own identity — so a fresh machine holding only your recovery phrase can rediscover it. Satchel only ever *warns* it found one; you explicitly confirm the restore, since two live machines driving one swap on the same seed could double-fund it. Only swaps started after this shipped are covered. See [Security Model](Security-Model) and the Satchel handbook chapter "Backup, Seeds & Safety".
 
 **Can I build my own front-end / integrate the engine?**
 Yes — `pactd` is a plain JSON-RPC 2.0 daemon and Satchel is just one client of it. Drive it with [pact-cli](pact-cli) or any HTTP client; the full method surface is in the [JSON-RPC API](JSON-RPC-API) page and the **Pact Developer Handbook** (<https://github.com/PoC-Consortium/satchel/tree/master/docs/handbook-pact>).
